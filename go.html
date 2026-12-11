@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlignerBuddy</title>
+<link rel="canonical" href="https://buddy.drmohamedosama.com/go">
+<meta http-equiv="refresh" content="0; url=https://buddy.drmohamedosama.com/go">
+<meta name="robots" content="noindex">
+<style>
+  html,body{height:100%;margin:0}
+  body{display:flex;align-items:center;justify-content:center;background:#eef5fb;
+       font-family:'Cairo',-apple-system,'Segoe UI',Tahoma,sans-serif;color:#12344d;text-align:center;padding:24px}
+  a{color:#1c6fa8}
+</style>
+</head>
+<body>
+<p>التطبيق اتنقل على <a href="https://buddy.drmohamedosama.com/go">buddy.drmohamedosama.com</a></p>
+<script>
+  /* الصفحة القديمة اتحولت: نطفي الـ service worker القديم قبل ما نحوّل */
+  try {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
+    }
+  } catch (e) {}
+  location.replace('https://buddy.drmohamedosama.com/go');
+</script>
+</body>
+</html>
