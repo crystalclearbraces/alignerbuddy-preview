@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AlignerBuddy · كريستال كلير</title>
+<meta name="theme-color" content="#eaf4fd">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/cc-icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/cc-icon-32.png">
+<link rel="preload" href="assets/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/char.css?v=3">
+<link rel="stylesheet" href="assets/home.css?v=3">
+<link rel="stylesheet" href="assets/ask-buddy.css?v=3">
+<link rel="stylesheet" href="assets/admin.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <img class="logo" src="assets/logo.png" width="99" height="62" alt="Crystal Clear">
+  <span class="appname">AlignerBuddy</span>
+  <span class="trial">معاينة تجريبية</span>
+  <a class="who" href="#buddysec">اسألي بادي</a>
+  <button class="adminbtn" id="adminopen" type="button">لوحة العيادة</button>
+</header>
+
+<section class="onboard" id="onboard" hidden>
+  <div class="obcard">
+    <div class="obchar" id="obchar"></div>
+    <div class="obrand">AlignerBuddy</div>
+    <h1 class="obh" id="obh">سؤال واحد قبل ما نبدأ</h1>
+    <p class="obp" id="obp">الدكتور قالك العلاج هياخد قد إيه؟ اختاري أقرب حاجة، أو اكتبيها بنفسك. لو الدكتور عدّل الخطة بعدين، تقدري تغيّريها من هنا.</p>
+    <div class="obopts" id="obopts">
+      <button type="button" data-m="6">٦ شهور</button>
+      <button type="button" data-m="12">١٢ شهر</button>
+      <button type="button" data-m="18">١٨ شهر</button>
+      <button type="button" data-m="24">٢٤ شهر</button>
+    </div>
+    <label class="obt" for="obmonths">أو اكتبي عدد الشهور</label>
+    <input class="obin" id="obmonths" type="number" inputmode="numeric" min="1" max="48" placeholder="مثال: ٩">
+    <button class="btn obgo" id="obgo" type="button">يلا نبدأ</button>
+    <p class="obnote" id="obnote" role="status"></p>
+    <button class="obcancel" id="obcancel" type="button" hidden>إلغاء</button>
+  </div>
+</section>
+
+<main>
+  <section class="planbar" id="planbar" aria-label="خطتك">
+    <div class="ptop"><span class="pstage">المرحلة ١ من ٢٠</span><span class="pday">اليوم ١ من ٢٠٠</span><button class="editplan" id="editplan" type="button">تعديل الخطة</button></div>
+    <div class="pbar"><i></i></div>
+    <div class="pfoot"><span>الأيام اللي عدت ١</span><span>٥٪ من الخطة</span></div>
+  </section>
+
+  <div class="sechead"><h2>النهاردة</h2><span class="draft">مسودة</span></div>
+  <section class="stack" id="stack" aria-label="ستاك اليوم"></section>
+
+  <div class="sechead"><h2>رحلتك في المراحل</h2><button class="jump" id="jump" type="button">روحي للمرحلة الحالية</button></div>
+  <section class="ladder" id="ladder" aria-label="سلم المراحل"></section>
+
+  <details class="card demo">
+    <summary>وضع المعاينة — طول الخطة، بادي، والتحكم في اليوم</summary>
+    <div class="stagewrap">
+      <div class="glowring" id="ring"></div>
+      <div id="charwrap"></div>
+    </div>
+    <div class="stagenum" id="stagenum"></div>
+    <div class="bubble">
+      <b>بادي بيقول</b>
+      <p id="say"></p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b id="f-aligner">1 / 20</b><span>اللي لبسته</span></div>
+      <div class="fact"><b id="f-expect">1 / 20</b><span>المفروض تكوني عليه</span></div>
+      <div class="fact"><b id="f-late">0</b><span id="f-latecap">مفيش تأخير</span></div>
+    </div>
+    <div class="mood" id="mood"></div>
+    <p class="tiny">معاينة ببيانات تجريبية. بادي بيكبر لما تتأكد إنها لبست الاينر الجديد، وبيبهت لو التأكيد اتأخر.</p>
+    <button class="btn" id="confirm" type="button">لبست الـ aligner الجديد</button>
+    <p class="hint" id="hint"></p>
+    <label class="sl" for="case">شكل الحالة — للاختبار بس، الحقيقي بييجي من العيادة</label>
+    <select id="case" class="sel"></select>
+    <label class="sl" for="months">طول الخطة — للاختبار بس، الحقيقي هو اللي هي تكتبه في الأول</label>
+    <select id="months" class="sel">
+      <option value="6">٦ شهور · ١٨ مرحلة</option>
+      <option value="12" selected>١٢ شهر · ٣٦ مرحلة</option>
+      <option value="18">١٨ شهر · ٥٤ مرحلة</option>
+      <option value="24">٢٤ شهر · ٧٢ مرحلة</option>
+    </select>
+    <label class="sl" for="today">حرّكي اليوم في الخطة</label>
+    <input type="range" id="today" min="1" max="360" step="1" value="6">
+    <div class="dayline"><span id="daynow"></span><span id="daytotal">360 يوم</span></div>
+    <div class="row mt"><button class="btn alt" id="reset" type="button">ابدأي من الأول</button></div>
+  </details>
+
+  <section class="card cardsec">
+    <h2>بطاقة المرحلة</h2>
+    <p class="tiny">كل مرحلة ليها بطاقة: بادي، وجملتين قصيرتين، وحاجة صغيرة تعمليها.</p>
+    <canvas id="cardcv" width="1080" height="1350" aria-label="بطاقة المرحلة"></canvas>
+    <div class="row">
+      <button class="btn" id="carddl" type="button">نزّلي البطاقة</button>
+      <button class="btn alt" id="cardshare" type="button">شاركيها</button>
+    </div>
+    <p class="note" id="cardnote" role="status"></p>
+  </section>
+
+  <section class="card buddysec" id="buddysec">
+    <h2>اسألي بادي</h2>
+    <p class="tiny">بادي بيجاوب على أسئلتك، وبعدها سؤال صغير يتأكد إنك فهمتي. لو السؤال محتاج دكتور، بيفتح واتساب العيادة بسؤالك.</p>
+    <div class="stageqs" id="stageqs" aria-label="أسئلة المرحلة دي"></div>
+    <div id="buddy"></div>
+  </section>
+
+  <section class="card grad" id="grad" hidden>
+    <h2>المراحل خلصت</h2>
+    <p class="tiny">آخر مرحلة بتفتح فيديو قبل وبعد زي التخرج.</p>
+    <a class="cta" href="https://crystalclearbraces.github.io/before-after/">وريهم الفرق →</a>
+  </section>
+
+  <footer>
+    AlignerBuddy · معاينة داخلية · كريستال كلير · العلامات على الجهاز بس
+  </footer>
+</main>
+
+<div class="sheetwrap" id="sheetwrap" hidden>
+  <div class="sheetback" id="sheetback"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="ورقة المرحلة">
+    <div class="grab"></div>
+    <button class="sheetx" id="sheetx" type="button" aria-label="اقفلي">✕</button>
+    <div id="sheetbody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="adminview" hidden></div>
+
+<script src="assets/stages.js"></script>
+<script src="assets/cases/spacing.js"></script>
+<script src="assets/cases/crowding.js"></script>
+<script src="assets/cases/openbite.js"></script>
+<script src="assets/cases/protrusion.js"></script>
+<script src="assets/cases/crossbite.js"></script>
+<script src="assets/tooth.js"></script>
+<script src="assets/face.js"></script>
+<script src="assets/char.js"></script>
+<script src="assets/home.js"></script>
+<script src="assets/start.js"></script>
+<script type="module" src="assets/buddy-mount.js"></script>
+<script type="module" src="assets/admin.js"></script>
+</body>
+</html>
