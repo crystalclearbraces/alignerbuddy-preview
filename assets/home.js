@@ -107,8 +107,11 @@
     bar.querySelector(".pstage").textContent = S.complete ? "خلصتي الـ " + num(S.total) + " مرحلة" : "المرحلة " + num(S.stage) + " من " + num(S.total);
     bar.querySelector(".pday").textContent = "اليوم " + num(Math.min(S.today, S.totalDays)) + " من " + num(S.totalDays);
     bar.querySelector(".pbar i").style.width = pct + "%";
-    bar.querySelector(".pfoot span:first-child").textContent = "الأيام اللي عدت " + num(Math.min(S.today, S.totalDays));
-    bar.querySelector(".pfoot span:last-child").textContent = pct + "٪ من الخطة";
+    var pf = bar.querySelector(".pfoot");
+    if (pf) {
+      pf.querySelector("span:first-child").textContent = "الأيام اللي عدت " + num(Math.min(S.today, S.totalDays));
+      pf.querySelector("span:last-child").textContent = pct + "٪ من الخطة";
+    }
   }
 
   /* ---------- the daily stack: one line from her case, one thing, wear, video ---------- */
@@ -371,8 +374,7 @@
       toast("دي حاجة تكلمي فيها العيادة على ٠١٠٢٨٤٤٤٢٨١.");
     } else {
       document.dispatchEvent(new CustomEvent("cc:ask", { detail: { topic: it.topic } }));
-      var bs = $("#buddysec");
-      if (bs) bs.scrollIntoView({ block: "start", behavior: "smooth" });
+      if (window.ccView) window.ccView("ask");
       closeSheet();
       return;
     }

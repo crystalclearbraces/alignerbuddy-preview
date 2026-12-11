@@ -68,7 +68,7 @@ if (root && chipbox) {
       b.addEventListener("click", function () {
         patient.aligner = Number(document.getElementById("buddy").dataset.stage || patient.aligner);
         api.ask(t);
-        root.scrollIntoView({ block: "start", behavior: "smooth" });
+        var c = root.querySelector(".buddy-chat"); if (c && c.scrollTo) c.scrollTo({ top: 0, behavior: "smooth" });
       });
       chipbox.appendChild(b);
     });

@@ -231,14 +231,14 @@
 
     var mood = $("#mood");
     if (st.complete) { mood.textContent = "بادي كبر — التخرج"; mood.className = "mood ok"; }
-    else if (fade > 0.05) { mood.textContent = "بادي باهت — مفيش تأكيد"; mood.className = "mood warn"; }
+    else if (fade > 0.05) { mood.textContent = "بادي باهت — محتاج تأكيد"; mood.className = "mood warn"; }
     else { mood.textContent = "بادي في أحسن حال"; mood.className = "mood ok"; }
 
     var noNew = st.stage >= st.expected || st.stage >= stages();
     $("#confirm").disabled = noNew;
     $("#hint").textContent = st.complete ? "الخطة خلصت."
-      : noNew ? "لسه مفيش aligner جديد. حرّكي اليوم في الخطة عشان اللي بعده يفتح."
-      : "عندك aligner جديد مستنيكي — دوسي لما تلبسيه.";
+      : noNew ? "لسه مفيش الاينر الجديد."
+      : "الاينر الجديد مستنيكي — دوسي لما تلبسيه.";
     $("#f-expect").textContent = ar(st.expected) + " / " + ar(stages());
     $("#today").value = String(S.today);
     $("#daynow").textContent = "اليوم " + ar(S.today) + " من " + ar(S.totalDays);

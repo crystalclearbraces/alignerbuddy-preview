@@ -218,7 +218,7 @@ export function mountAskBuddy(root, options) {
             unknownCard(reply);
         }
         input.value = '';
-        if (root.scrollIntoView) root.scrollIntoView({ block: 'end', behavior: 'smooth' });
+        if (chat && chat.scrollTo) chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' });
     }
 
     function simulateDays(days) {
