@@ -68,3 +68,7 @@
 .adm-claim{color:var(--mut);font-weight:700;font-size:11.5px}
 .adm-red{font-size:10px;font-weight:800;color:#b42318;background:#fef3f2;border:1px solid #fecdca;border-radius:999px;padding:1px 8px;margin-inline-start:auto}
 .adm-right{color:#0a7a3d}
+
+.adm-tabs{position:sticky;top:49px;z-index:2;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
+.adm-tab{font:inherit;font-size:12px;font-weight:700;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap;cursor:pointer}
+.adm-tab.on{background:var(--blue);border-color:var(--blue);color:#fff}

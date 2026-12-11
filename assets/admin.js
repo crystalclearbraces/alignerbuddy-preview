@@ -75,6 +75,15 @@ function build() {
   top.appendChild(back);
   v.appendChild(top);
 
+  const tabs = el('div', 'adm-tabs');
+  [['stages', 'كل المراحل'], ['chars', 'الشخصيات'], ['library', 'المكتبة'], ['list', 'المريضات'], ['buddy', 'بادي']].forEach(([k, label]) => {
+    const b = el('button', 'adm-tab' + ((view === k || (k === 'list' && view === 'patient') || (k === 'buddy' && view === 'buddy')) ? ' on' : ''), label);
+    b.type = 'button';
+    b.addEventListener('click', () => { view = k; openId = null; pickedCard = null; build(); v.scrollTop = 0; });
+    tabs.appendChild(b);
+  });
+  v.appendChild(tabs);
+
   const body = el('div', 'adm-body');
   v.appendChild(body);
 
@@ -82,6 +91,7 @@ function build() {
   else if (view === 'stages') renderStages(body);
   else if (view === 'chars') renderChars(body);
   else if (view === 'library') renderLibrary(body);
+  else if (view === 'buddy') renderBuddyOnly(body);
   else renderHome(body);
 
   body.appendChild(el('p', 'adm-foot', 'بيانات تجريبية على الجهاز. مفيش رسالة بتوصل لمريضة حقيقية من هنا.'));
@@ -370,11 +380,31 @@ function open() {
   v.scrollTop = 0;
 }
 function close() {
+  if (!document.getElementById('onboard')) { location.href = 'index.html'; return; }
   const v = document.getElementById('adminview');
   if (!v) return;
   v.hidden = true;
   document.body.style.overflow = '';
 }
+
+function renderBuddyOnly(body) {
+  body.appendChild(el('h2', 'adm-h', 'اسألي بادي'));
+  body.appendChild(el('p', 'adm-sub', 'نفس بادي اللي المريضة بتشوفه، من ناحية العيادة.'));
+  const wrap = el('div', 'adm-card adm-buddy');
+  body.appendChild(wrap);
+  mountAskBuddy(wrap, { patient: { name: '', aligner: 1, total: 20 }, clinicWa: '20102844281' });
+}
+
+window.ccAdminOpen = function (v) {
+  view = v || 'stages';
+  openId = null; pickedCard = null;
+  const host = document.getElementById('adminview');
+  if (!host) return;
+  host.hidden = false;
+  document.body.style.overflow = 'hidden';
+  build();
+  host.scrollTop = 0;
+};
 
 document.addEventListener('DOMContentLoaded', () => {
   const btn = document.getElementById('adminopen');
