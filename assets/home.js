@@ -442,3 +442,30 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
+/* سطر واحد فوق الصفحة: المرحلة الحالية + حاجة النهاردة */
+(function () {
+  function paint() {
+    var st = document.getElementById('nowstage');
+    var du = document.getElementById('nowdo');
+    if (!st || !du) return;
+    var pill = document.querySelector('.planbar .pstage');
+    if (pill && pill.textContent.trim()) st.textContent = pill.textContent.trim();
+    var one = document.querySelector('#stack .scc.one .l1');
+    var tip = document.querySelector('#stack .scc.tip .l1');
+    var pick = (one && one.textContent.trim()) || (tip && tip.textContent.trim()) || '';
+    du.textContent = pick ? 'النهاردة: ' + pick : 'النهاردة: مفيش حاجة مطلوبة منك';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var card = document.getElementById('nowcard');
+    if (card) card.addEventListener('click', function () {
+      var row = document.querySelector('#ladder .lrow.now') || document.querySelector('#ladder .lrow');
+      if (row) row.click();
+    });
+    paint();
+    ['stack', 'planbar'].forEach(function (id) {
+      var n = document.getElementById(id);
+      if (n) new MutationObserver(paint).observe(n, { childList: true, subtree: true, characterData: true });
+    });
+  });
+})();

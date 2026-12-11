@@ -96,3 +96,12 @@ footer{padding:14px;text-align:center;color:var(--mut);font-size:11.5px}
 .qchip:active{transform:translateY(1px)}
 .buddysec #buddy{margin-top:4px}
 
+
+/* سطر واحد فوق: إنتي فين، والنهاردة تعملي إيه */
+.nowcard{margin:12px 14px 4px;background:#fff;border:1.5px solid var(--sky);border-radius:20px;padding:14px 16px;
+  box-shadow:0 10px 26px rgba(28,111,168,.14)}
+.nowstage{font-size:15px;font-weight:800;color:var(--blue);letter-spacing:.01em}
+.nowdo{margin-top:5px;font-size:17px;font-weight:800;color:var(--navy);line-height:1.45}
+.nowcard{cursor:pointer}
+.nowhint{margin-top:8px;font-size:12px;font-weight:800;color:var(--blue)}
+#stack .scc.one{display:none}
